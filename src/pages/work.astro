@@ -1,0 +1,344 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Work — ${SITE_TITLE}`} description="Nathan Kashwah's work history" />
+		<style>
+			.eyebrow {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.14em;
+				color: rgb(var(--ink-muted));
+				margin-bottom: 1.25rem;
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+			}
+			.eyebrow::after {
+				content: "";
+				flex: 1;
+				height: 1px;
+				background: rgb(var(--rule));
+				margin-left: 0.5rem;
+				max-width: 100px;
+			}
+			h1 {
+				font-size: 3.2rem;
+				letter-spacing: -0.04em;
+				margin-bottom: 2rem;
+				font-weight: 600;
+			}
+			.intro {
+				font-family: var(--font-serif);
+				font-size: 1.2rem;
+				line-height: 1.6;
+				color: rgb(var(--ink-soft));
+				margin-bottom: 3rem;
+				max-width: 60ch;
+			}
+			.highlights {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1rem;
+				margin: 0 0 4rem;
+			}
+			.highlight {
+				border: 1px solid rgb(var(--rule));
+				border-radius: 4px;
+				padding: 1.25rem 1.4rem;
+				background: rgb(var(--bg-card));
+				position: relative;
+			}
+			.highlight::before {
+				content: "";
+				position: absolute;
+				top: -1px;
+				left: -1px;
+				width: 8px;
+				height: 8px;
+				border-top: 2px solid rgb(var(--rust));
+				border-left: 2px solid rgb(var(--rust));
+			}
+			.highlight::after {
+				content: "";
+				position: absolute;
+				bottom: -1px;
+				right: -1px;
+				width: 8px;
+				height: 8px;
+				border-bottom: 2px solid rgb(var(--rust));
+				border-right: 2px solid rgb(var(--rust));
+			}
+			.highlight .stat {
+				font-family: var(--font-mono);
+				font-size: 1.5rem;
+				font-weight: 600;
+				color: rgb(var(--rust));
+				letter-spacing: -0.02em;
+				display: block;
+				margin-bottom: 0.5rem;
+			}
+			.highlight .desc {
+				font-family: var(--font-serif);
+				font-size: 0.95rem;
+				color: rgb(var(--ink-soft));
+				margin: 0;
+				line-height: 1.55;
+			}
+			.role {
+				padding: 2.5rem 0;
+				border-top: 1px dashed rgb(var(--rule-strong));
+			}
+			.role-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1.5rem;
+				margin-bottom: 0.5rem;
+				flex-wrap: wrap;
+			}
+			.role-title {
+				font-family: var(--font-sans);
+				font-size: 1.4rem;
+				font-weight: 600;
+				margin: 0;
+				letter-spacing: -0.02em;
+				color: rgb(var(--ink));
+			}
+			.role-company {
+				color: rgb(var(--navy));
+			}
+			.role-meta {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				color: rgb(var(--ink-muted));
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				white-space: nowrap;
+			}
+			.role-subtitle {
+				font-family: var(--font-serif);
+				font-style: italic;
+				color: rgb(var(--ink-soft));
+				margin-bottom: 1.25rem;
+				font-size: 1rem;
+			}
+			.role-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.role-list li {
+				padding-left: 1.4rem;
+				position: relative;
+				margin-bottom: 0.85rem;
+				font-family: var(--font-serif);
+				font-size: 1.05rem;
+				line-height: 1.65;
+				color: rgb(var(--ink-soft));
+			}
+			.role-list li::before {
+				content: "—";
+				position: absolute;
+				left: 0;
+				top: 0;
+				color: rgb(var(--rust));
+				font-weight: 600;
+			}
+			.role-list strong {
+				color: rgb(var(--ink));
+			}
+			.section-title {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.14em;
+				color: rgb(var(--ink-muted));
+				margin: 4rem 0 1.5rem;
+				padding-bottom: 0.5rem;
+				border-bottom: 1px dashed rgb(var(--rule-strong));
+				font-weight: 500;
+			}
+			.education-row {
+				display: flex;
+				justify-content: space-between;
+				gap: 1.5rem;
+				padding: 1rem 0;
+				flex-wrap: wrap;
+				font-family: var(--font-serif);
+			}
+			.education-row .label-name {
+				font-weight: 500;
+				color: rgb(var(--ink));
+				font-size: 1.05rem;
+			}
+			.education-row .label-meta {
+				font-family: var(--font-mono);
+				font-size: 0.82rem;
+				color: rgb(var(--ink-muted));
+			}
+			.skills {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-top: 1rem;
+			}
+			.skill {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				padding: 0.4rem 0.8rem;
+				background: rgb(var(--bg-card));
+				border: 1px solid rgb(var(--rule));
+				border-radius: 100px;
+				color: rgb(var(--ink-soft));
+			}
+			@media (max-width: 600px) {
+				h1 { font-size: 2.4rem; }
+				.intro { font-size: 1.05rem; }
+				.highlights { grid-template-columns: 1fr; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="eyebrow">Work</div>
+			<h1>Work history.</h1>
+			<p class="intro">
+				Eight years across Apple, Tesla, and ABC Technologies, plus Chi — an iOS app I
+				co-founded and built end-to-end in 2024.
+			</p>
+
+			<div class="highlights">
+				<div class="highlight">
+					<span class="stat">$400M+</span>
+					<p class="desc">CapEx saved at Apple through early design influence and equipment reuse across iPhone launches.</p>
+				</div>
+				<div class="highlight">
+					<span class="stat">Shutdown Prevented</span>
+					<p class="desc">Identified critical Model Y battery pack failure at Tesla during active component shortage.</p>
+				</div>
+				<div class="highlight">
+					<span class="stat">Live on App Store</span>
+					<p class="desc">Chi — AI therapy app, shipped end-to-end as co-founder and lead engineer.</p>
+				</div>
+				<div class="highlight">
+					<span class="stat">50% Effort Cut</span>
+					<p class="desc">Python and REST API automation across engineering programs at Tesla and Apple.</p>
+				</div>
+			</div>
+
+			<div class="role">
+				<div class="role-header">
+					<h2 class="role-title">Technical Program Manager <span class="role-company">· Apple</span></h2>
+					<span class="role-meta">Jul 2024 — Present · Cupertino</span>
+				</div>
+				<p class="role-subtitle">Product Operations — CapEx &amp; Equipment Readiness, 2025–2027 iPhone Launch Programs</p>
+				<ul class="role-list">
+					<li>Lead cross-functional launch readiness across engineering, operations, and external suppliers for 2025–2027 iPhone programs.</li>
+					<li><strong>$400M+ CapEx saved.</strong> Pioneered early design influence and equipment reuse strategy that unlocked significant capital efficiency across the iPhone launch portfolio.</li>
+					<li>Built and maintain the internal tooling stack for program operations: Tableau dashboards giving executives real-time visibility into milestones and dependencies, Python automation for data pipelines and reporting, and a macOS application in Swift that automates CapEx tracking and equipment readiness workflows.</li>
+					<li>Balance competing tradeoffs between speed, cost, and reliability under high-ambiguity conditions, maintaining program integrity from concept through launch.</li>
+				</ul>
+			</div>
+
+			<div class="role">
+				<div class="role-header">
+					<h2 class="role-title">Technical Program Manager <span class="role-company">· Tesla</span></h2>
+					<span class="role-meta">Oct 2022 — Jul 2024 · Reno</span>
+				</div>
+				<p class="role-subtitle">High Voltage Battery Systems</p>
+				<ul class="role-list">
+					<li><strong>Factory shutdown prevented.</strong> Identified and resolved a critical manufacturing failure in the Model Y battery pack that would have halted production, under active component shortage with no margin for delay.</li>
+					<li>Delivered 3 consecutive Model Y battery generations on time and on spec, from schematic design through DFM, validation, and launch.</li>
+					<li><strong>50% effort reduction.</strong> Built Python and REST API automation for post-production validation, cutting manual workload in half.</li>
+					<li>Compressed NPI cycle time by 25% across multiple programs through tighter risk sequencing, dependency mapping, and structured communication cadences.</li>
+					<li>Managed external vendors through supply chain constraints; mentored junior TPMs and interns.</li>
+				</ul>
+			</div>
+
+			<div class="role">
+				<div class="role-header">
+					<h2 class="role-title">Project Engineer <span class="role-company">· ABC Technologies</span></h2>
+					<span class="role-meta">May 2018 — Oct 2022 · Toronto</span>
+				</div>
+				<ul class="role-list">
+					<li>Managed $15M+ programs with GM across 3 simultaneous production lines, owning delivery, quality, and APQP compliance end-to-end.</li>
+					<li>Cut cycle time 10% through DOE trials, time studies, and process mapping; strengthened defect detection via PFMEA development.</li>
+				</ul>
+			</div>
+
+			<h2 class="section-title">Selected Projects</h2>
+
+			<div class="role" style="border-top: none; padding-top: 0;">
+				<div class="role-header">
+					<h2 class="role-title">Chi <span class="role-company">· AI Therapy App (iOS)</span></h2>
+					<span class="role-meta">2024 · Co-Founder &amp; Lead Engineer</span>
+				</div>
+				<p class="role-subtitle">Live on the App Store</p>
+				<ul class="role-list">
+					<li>Co-founded and built Chi end-to-end with my co-founder — an iOS AI therapy app that goes beyond scripted chatbot responses to offer adaptive therapeutic interaction.</li>
+					<li>Integrated a psychologist-designed personality assessment system across 12 archetypes, used to personalize therapeutic method selection (ACT, Gestalt, CBT) from the first session.</li>
+					<li>Built to HIPAA-ready standards on Firebase: authentication, real-time database, cloud functions, and security rules for sensitive health data.</li>
+					<li>Drove significant LLM inference cost reduction through prompt caching, hash-based change detection to eliminate redundant API calls, and iterative prompt optimization.</li>
+					<li>Monetized via StoreKit 2 in-app purchases and subscription management.</li>
+				</ul>
+				<div class="skills">
+					<span class="skill">SwiftUI</span>
+					<span class="skill">Firebase</span>
+					<span class="skill">Claude API</span>
+					<span class="skill">StoreKit 2</span>
+					<span class="skill">MVVM</span>
+				</div>
+			</div>
+
+			<h2 class="section-title">Education</h2>
+
+			<div class="education-row">
+				<div>
+					<div class="label-name">Bachelor of Engineering — Mechanical &amp; Mechatronics</div>
+					<div class="label-meta">University of Ontario Institute of Technology</div>
+				</div>
+				<span class="label-meta">2015 — 2020</span>
+			</div>
+
+			<h2 class="section-title">Skills</h2>
+
+			<div class="skills">
+				<span class="skill">Hardware NPI</span>
+				<span class="skill">AI/ML Product Development</span>
+				<span class="skill">CapEx Strategy</span>
+				<span class="skill">Cross-Functional Leadership</span>
+				<span class="skill">Python</span>
+				<span class="skill">Swift</span>
+				<span class="skill">Firebase</span>
+				<span class="skill">REST APIs</span>
+				<span class="skill">Agile · Scrum · Kanban</span>
+				<span class="skill">Six Sigma</span>
+				<span class="skill">Supply Chain</span>
+				<span class="skill">Executive Reporting</span>
+			</div>
+
+			<h2 class="section-title">Languages</h2>
+
+			<div class="education-row">
+				<div>
+					<div class="label-name">English &amp; Arabic</div>
+					<div class="label-meta">Fluent</div>
+				</div>
+				<div>
+					<div class="label-name">Russian &amp; Spanish</div>
+					<div class="label-meta">Basic</div>
+				</div>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

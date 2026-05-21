@@ -1,0 +1,76 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-inner">
+		<div class="left">
+			<p class="label">Nathan Kashwah</p>
+			<p class="tagline">Cupertino, CA. Available for interesting conversations.</p>
+		</div>
+		<div class="right">
+			<p class="label">Elsewhere</p>
+			<div class="links">
+				<a href="https://x.com/NKashwah" target="_blank" rel="noopener">X</a>
+				<a href="https://github.com/nkashwah" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://linkedin.com/in/nathan-kashwah" target="_blank" rel="noopener">LinkedIn</a>
+				<a href="mailto:nat.kashwah@gmail.com">Email</a>
+			</div>
+		</div>
+	</div>
+	<div class="copyright">
+		<span>© {today.getFullYear()} Nathan Kashwah</span>
+	</div>
+</footer>
+<style>
+	footer {
+		border-top: 1px solid rgb(var(--rule));
+		margin-top: 6rem;
+		padding: 3rem 1.5rem 2rem;
+		background: rgb(var(--bg));
+	}
+	.footer-inner {
+		max-width: 1080px;
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+	}
+	.left .tagline {
+		margin-top: 0.5rem;
+		font-size: 0.95rem;
+		color: rgb(var(--ink-soft));
+		max-width: 380px;
+	}
+	.right .links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		margin-top: 0.5rem;
+	}
+	.right .links a {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: rgb(var(--ink-soft));
+		border: none;
+	}
+	.right .links a:hover {
+		color: rgb(var(--rust));
+		border: none;
+	}
+	.copyright {
+		max-width: 1080px;
+		margin: 2rem auto 0;
+		padding-top: 2rem;
+		border-top: 1px solid rgb(var(--rule));
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: rgb(var(--ink-muted));
+	}
+	@media (max-width: 600px) {
+		.footer-inner {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+	}
+</style>

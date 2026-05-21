@@ -1,0 +1,137 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About — ${SITE_TITLE}`} description="About Nathan Kashwah" />
+		<style>
+			.eyebrow {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.14em;
+				color: rgb(var(--ink-muted));
+				margin-bottom: 1.25rem;
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+			}
+			.eyebrow::after {
+				content: "";
+				flex: 1;
+				height: 1px;
+				background: rgb(var(--rule));
+				margin-left: 0.5rem;
+				max-width: 100px;
+			}
+			h1 {
+				font-size: 3.2rem;
+				letter-spacing: -0.04em;
+				margin-bottom: 2.5rem;
+				font-weight: 600;
+			}
+			p {
+				font-family: var(--font-serif);
+				font-size: 1.1rem;
+				line-height: 1.75;
+				margin-bottom: 1.4rem;
+				color: rgb(var(--ink-soft));
+			}
+			.contact {
+				margin-top: 3.5rem;
+				padding-top: 2rem;
+				border-top: 1px dashed rgb(var(--rule-strong));
+			}
+			.contact .label {
+				margin-bottom: 0.75rem;
+			}
+			.contact-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1.5rem;
+				font-family: var(--font-mono);
+				font-size: 0.88rem;
+			}
+			.contact-links a {
+				color: rgb(var(--ink));
+				border-bottom: 1px solid rgb(var(--rule));
+				padding-bottom: 1px;
+			}
+			.contact-links a:hover {
+				border-bottom-color: rgb(var(--rust));
+				color: rgb(var(--rust));
+			}
+			@media (max-width: 600px) {
+				h1 { font-size: 2.4rem; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="eyebrow">About</div>
+			<h1>Nathan Kashwah.</h1>
+
+			<p>
+				I'm a Technical Program Manager at Apple in Cupertino, working on CapEx and
+				equipment readiness for iPhone launch programs. Before Apple I was at Tesla in
+				Reno running NPI for the Model Y high-voltage battery. Before Tesla I was a
+				project engineer in Toronto running automotive programs with GM.
+			</p>
+
+			<p>
+				My background is mechanical and mechatronics engineering — I studied at University
+				of Ontario Institute of Technology. Most of my career has been hardware operations:
+				factory readiness, NPI cycles, supply chain, dependency management. The kind of
+				work that comes down to figuring out what has to happen, in what order, by when,
+				and what breaks if it doesn't.
+			</p>
+
+			<p>
+				At some point I got curious about whether I could ship software with the same
+				discipline I'd been shipping hardware. That curiosity turned into <strong>Chi</strong>
+				— an AI therapy app I co-founded and built end-to-end in 2024 with my co-founder.
+				It's live on the App Store. Building it pushed me deeper into iOS, applied AI
+				infrastructure, LLM cost optimization, and the day-to-day realities of running a
+				production app — from cold-start performance to App Store review to keeping
+				inference costs from eating the margins.
+			</p>
+
+			<p>
+				What I write here: notes on AI, infrastructure, the space between hardware and
+				software, and whatever else I'm learning. Nothing scheduled. Posts go up when I
+				have something worth saying.
+			</p>
+
+			<p>
+				A few things outside work. I speak Arabic and English fluently, and I'm slowly
+				working on Russian and Spanish. I'm an avid traveler with a 3-year plan to see
+				all world wonders. I build Legos when I get the time (and the space on my shelf).
+				I'm also taking on robotics as a hobby — small mechanical projects are one of my
+				favorite ways to think through hardware problems away from work.
+			</p>
+
+			<p>
+				If you're working on something interesting — particularly at the intersection
+				of hardware and software, iOS development, or AI infrastructure — I'd be glad
+				to hear from you.
+			</p>
+
+			<div class="contact">
+				<div class="label">Reach me</div>
+				<div class="contact-links">
+					<a href="mailto:nat.kashwah@gmail.com">nat.kashwah@gmail.com</a>
+					<a href="https://x.com/NKashwah" target="_blank" rel="noopener">X</a>
+					<a href="https://github.com/nkashwah" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://linkedin.com/in/nathan-kashwah" target="_blank" rel="noopener">LinkedIn</a>
+				</div>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

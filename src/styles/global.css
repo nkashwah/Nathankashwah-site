@@ -1,0 +1,265 @@
+/* Nathan Kashwah — warm, designed */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;600&display=swap');
+
+:root {
+	/* Warm palette */
+	--bg: 251, 246, 234;             /* cream */
+	--bg-card: 245, 240, 226;        /* darker cream for cards */
+	--bg-elevated: 248, 243, 230;    /* between cream and card */
+
+	--ink: 26, 31, 46;               /* deep ink navy for text */
+	--ink-soft: 60, 66, 84;          /* secondary text */
+	--ink-muted: 110, 116, 132;      /* tertiary text */
+
+	--rule: 220, 213, 195;           /* warm rule color, like notebook paper */
+	--rule-strong: 195, 186, 162;    /* stronger rule */
+
+	/* Accents */
+	--navy: 31, 58, 96;              /* primary accent — deep navy */
+	--navy-bright: 46, 88, 138;      /* slightly brighter navy for hover */
+	--rust: 156, 66, 33;             /* secondary — warm engineering red */
+	--sage: 88, 105, 75;             /* tertiary — sage */
+	--paper: 235, 220, 175;          /* highlight/marker color */
+
+	/* Aliases for legacy template compatibility */
+	--accent: var(--navy);
+	--accent-light: 46, 88, 138;
+	--accent-dark: var(--navy);
+	--black: var(--ink);
+	--gray: var(--ink-muted);
+	--gray-light: var(--rule);
+	--gray-dark: var(--ink-soft);
+
+	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+	--font-mono: 'JetBrains Mono', 'SF Mono', Monaco, Consolas, monospace;
+	--font-hand: 'Caveat', 'Bradley Hand', cursive;
+
+	--box-shadow: 0 2px 6px rgba(26, 31, 46, 8%), 0 8px 24px rgba(26, 31, 46, 6%);
+}
+
+[data-theme='dark'] {
+	--bg: 28, 25, 22;                /* warm charcoal, not black */
+	--bg-card: 36, 32, 28;
+	--bg-elevated: 32, 29, 26;
+
+	--ink: 238, 232, 218;
+	--ink-soft: 209, 203, 188;
+	--ink-muted: 156, 150, 138;
+
+	--rule: 62, 55, 48;
+	--rule-strong: 86, 76, 65;
+
+	--navy: 138, 175, 220;
+	--navy-bright: 168, 198, 232;
+	--rust: 218, 132, 95;
+	--sage: 156, 175, 132;
+	--paper: 95, 80, 50;
+
+	--accent: var(--navy);
+	--accent-light: var(--navy-bright);
+	--accent-dark: var(--navy);
+	--black: var(--ink);
+	--gray: var(--ink-muted);
+	--gray-light: var(--rule);
+	--gray-dark: var(--ink-soft);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-serif);
+	margin: 0;
+	padding: 0;
+	background: rgb(var(--bg));
+	color: rgb(var(--ink));
+	font-size: 18px;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+main {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 3rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+	main {
+		padding: 4rem 2rem;
+	}
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-sans);
+	margin: 0 0 0.5em 0;
+	color: rgb(var(--ink));
+	line-height: 1.15;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+
+h1 {
+	font-size: 3rem;
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 2em;
+}
+
+h3 {
+	font-size: 1.2rem;
+	margin-top: 1.5em;
+}
+
+p {
+	margin: 0 0 1.25em 0;
+	color: rgb(var(--ink-soft));
+	font-family: var(--font-serif);
+}
+
+a {
+	color: rgb(var(--navy));
+	text-decoration: none;
+	border-bottom: 1px solid rgba(31, 58, 96, 0.25);
+	transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+	color: rgb(var(--rust));
+	border-bottom-color: rgb(var(--rust));
+}
+
+[data-theme='dark'] a {
+	border-bottom-color: rgba(138, 175, 220, 0.3);
+}
+
+a.plain {
+	border-bottom: none;
+}
+a.plain:hover {
+	border-bottom: none;
+}
+
+strong, b {
+	font-weight: 600;
+	color: rgb(var(--ink));
+}
+
+em, i {
+	font-style: italic;
+}
+
+code {
+	font-family: var(--font-mono);
+	font-size: 0.88em;
+	background: rgba(31, 58, 96, 0.08);
+	padding: 0.15em 0.4em;
+	border-radius: 3px;
+	color: rgb(var(--navy));
+}
+
+pre {
+	font-family: var(--font-mono);
+	padding: 1.25em;
+	border-radius: 4px;
+	background: rgb(var(--bg-card));
+	border: 1px solid rgb(var(--rule));
+	overflow-x: auto;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+pre code {
+	background: none;
+	padding: 0;
+	color: inherit;
+}
+
+blockquote {
+	border-left: 3px solid rgb(var(--rust));
+	margin: 1.5em 0;
+	padding: 0.25em 0 0.25em 1.25em;
+	color: rgb(var(--ink-soft));
+	font-style: italic;
+}
+
+hr {
+	border: none;
+	border-top: 1px dashed rgb(var(--rule-strong));
+	margin: 3em 0;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+::selection {
+	background: rgba(31, 58, 96, 0.2);
+}
+
+/* Accessibility */
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip: rect(1px 1px 1px 1px);
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Utility */
+.mono {
+	font-family: var(--font-mono);
+	font-size: 0.95em;
+	letter-spacing: -0.01em;
+}
+
+.label {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: rgb(var(--ink-muted));
+	font-weight: 500;
+}
+
+.handwritten {
+	font-family: var(--font-hand);
+	font-weight: 500;
+}
+
+.highlight {
+	background: linear-gradient(180deg, transparent 60%, rgb(var(--paper)) 60%);
+	padding: 0 0.1em;
+}
+
+/* Drafted underline — looks like a hand-drawn pen stroke */
+.drafted {
+	text-decoration: none;
+	background-image: linear-gradient(rgba(156, 66, 33, 0.6), rgba(156, 66, 33, 0.6));
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 100% 2px;
+	padding-bottom: 2px;
+}

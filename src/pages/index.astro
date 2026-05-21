@@ -1,0 +1,285 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				padding-top: 1.5rem;
+				padding-bottom: 4rem;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 280px;
+				gap: 3rem;
+				align-items: start;
+			}
+			.hero-content { min-width: 0; }
+
+			.portrait-wrapper {
+				position: relative;
+				padding-top: 0.5rem;
+			}
+			.portrait {
+				position: relative;
+				width: 100%;
+				max-width: 280px;
+				aspect-ratio: 4 / 5;
+				overflow: hidden;
+				border-radius: 4px;
+				box-shadow:
+					0 1px 2px rgba(26, 31, 46, 0.08),
+					0 8px 24px rgba(26, 31, 46, 0.12);
+				transform: rotate(-1deg);
+				transition: transform 0.3s ease;
+			}
+			.portrait:hover {
+				transform: rotate(0deg);
+			}
+			.portrait img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+			.portrait-wrapper::before,
+			.portrait-wrapper::after {
+				content: "";
+				position: absolute;
+				width: 18px;
+				height: 18px;
+				border-color: rgb(var(--rust));
+				opacity: 0.65;
+				transition: opacity 0.3s ease;
+			}
+			.portrait-wrapper::before {
+				top: -8px;
+				left: -8px;
+				border-top: 2px solid;
+				border-left: 2px solid;
+			}
+			.portrait-wrapper::after {
+				bottom: -8px;
+				right: -8px;
+				border-bottom: 2px solid;
+				border-right: 2px solid;
+			}
+			.portrait-caption {
+				font-family: var(--font-hand);
+				font-size: 1.15rem;
+				color: rgb(var(--ink-soft));
+				text-align: center;
+				margin-top: 1.2rem;
+				transform: rotate(-0.5deg);
+				opacity: 0.85;
+			}
+
+			.hero .eyebrow {
+				margin-bottom: 1.5rem;
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+			}
+			.hero .eyebrow .dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: rgb(var(--rust));
+				display: inline-block;
+				box-shadow: 0 0 0 4px rgba(156, 66, 33, 0.15);
+			}
+			.hero h1 {
+				font-size: 3.2rem;
+				line-height: 1.05;
+				letter-spacing: -0.04em;
+				margin-bottom: 1.5rem;
+				max-width: 14ch;
+				font-weight: 600;
+			}
+			.hero .intro {
+				font-family: var(--font-serif);
+				font-size: 1.2rem;
+				line-height: 1.55;
+				color: rgb(var(--ink-soft));
+				max-width: 52ch;
+				margin-bottom: 1.25rem;
+			}
+			.hero .intro:last-of-type {
+				margin-bottom: 0;
+			}
+
+			.section {
+				padding: 3rem 0;
+				border-top: 1px dashed rgb(var(--rule-strong));
+			}
+			.section-header {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				margin-bottom: 2rem;
+				gap: 1rem;
+			}
+			.section h2 {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.14em;
+				color: rgb(var(--ink-muted));
+				margin: 0;
+				font-weight: 500;
+			}
+			.section-link {
+				font-family: var(--font-mono);
+				font-size: 0.75rem;
+				color: rgb(var(--ink-muted));
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				border: none;
+			}
+			.section-link:hover {
+				color: rgb(var(--rust));
+				border: none;
+			}
+
+			.post-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.post-list li {
+				padding: 1.2rem 0;
+				border-bottom: 1px dashed rgb(var(--rule));
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 1.5rem;
+				align-items: baseline;
+			}
+			.post-list li:last-child {
+				border-bottom: none;
+			}
+			.post-list a {
+				font-family: var(--font-serif);
+				font-size: 1.15rem;
+				font-weight: 500;
+				color: rgb(var(--ink));
+				border: none;
+			}
+			.post-list a:hover {
+				color: rgb(var(--rust));
+				border: none;
+			}
+			.post-list .date {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				color: rgb(var(--ink-muted));
+				white-space: nowrap;
+			}
+			.empty-state {
+				color: rgb(var(--ink-muted));
+				font-style: italic;
+				padding: 1rem 0;
+			}
+
+			.background p {
+				font-family: var(--font-serif);
+				font-size: 1.1rem;
+				line-height: 1.7;
+			}
+
+			@media (max-width: 720px) {
+				.hero {
+					grid-template-columns: 1fr;
+					gap: 2rem;
+				}
+				.portrait-wrapper {
+					order: -1;
+					max-width: 220px;
+				}
+				.hero h1 { font-size: 2.4rem; }
+				.hero .intro { font-size: 1.05rem; }
+				.post-list li {
+					grid-template-columns: 1fr;
+					gap: 0.3rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<div class="hero-content">
+					<div class="eyebrow">
+						<span class="dot"></span>
+						<span class="label">Cupertino, CA</span>
+					</div>
+					<h1>Nathan Kashwah</h1>
+					<p class="intro">
+						Technical Program Manager at Apple. Eight years across Apple and Tesla running
+						hardware launch programs. Mechanical and Mechatronics engineer by training.
+						Built and shipped <a href="/work">Chi</a>, an AI therapy app on the App Store,
+						with my co-founder.
+					</p>
+					<p class="intro">
+						This site is where I write about AI, infrastructure, and the space between
+						hardware and software.
+					</p>
+				</div>
+				<div class="portrait-wrapper">
+					<div class="portrait">
+						<img src="/nathan.jpg" alt="Nathan Kashwah" />
+					</div>
+					<p class="portrait-caption">that's me.</p>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="section-header">
+					<h2>Writing</h2>
+					<a href="/writing" class="section-link">All Posts →</a>
+				</div>
+				{posts.length === 0 ? (
+					<p class="empty-state">First post coming soon.</p>
+				) : (
+					<ul class="post-list">
+						{posts.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+								<span class="date"><FormattedDate date={post.data.pubDate} /></span>
+							</li>
+						))}
+					</ul>
+				)}
+			</section>
+
+			<section class="section background">
+				<div class="section-header">
+					<h2>Background</h2>
+					<a href="/work" class="section-link">Full Work →</a>
+				</div>
+				<p>
+					Currently at <strong>Apple</strong>, where I lead CapEx and equipment readiness for upcoming
+					iPhone programs. Before Apple I was at <strong>Tesla</strong> running high-voltage battery NPI
+					for the Model Y. Before Tesla I ran automotive supplier programs in Toronto with GM.
+				</p>
+				<p>
+					On the software side I work across the full stack — Swift and SwiftUI for iOS, Python
+					and REST APIs for backend automation and tooling, Firebase for auth and real-time data,
+					LLM integration and inference cost optimization. <strong>Chi</strong> is the project I'm
+					most proud of — co-founded and shipped end-to-end in 2024.
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

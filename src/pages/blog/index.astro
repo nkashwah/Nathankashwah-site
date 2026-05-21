@@ -1,0 +1,116 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Writing — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.eyebrow {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: rgb(var(--gray));
+				margin-bottom: 1.25rem;
+			}
+			h1 {
+				font-size: 3rem;
+				letter-spacing: -0.035em;
+				margin-bottom: 2rem;
+			}
+			.intro {
+				font-size: 1.1rem;
+				color: rgb(var(--gray-dark));
+				margin-bottom: 3rem;
+				max-width: 55ch;
+				line-height: 1.65;
+			}
+			.post-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.post-list li {
+				padding: 1.75rem 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.post-list li:last-child {
+				border-bottom: none;
+			}
+			.post-meta {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				color: rgb(var(--gray));
+				margin-bottom: 0.6rem;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+			}
+			.post-title {
+				display: block;
+				font-size: 1.4rem;
+				font-weight: 600;
+				color: rgb(var(--black));
+				margin-bottom: 0.6rem;
+				letter-spacing: -0.02em;
+				line-height: 1.3;
+			}
+			.post-title:hover {
+				color: rgb(var(--accent-light));
+			}
+			.post-description {
+				color: rgb(var(--gray-dark));
+				font-size: 1rem;
+				line-height: 1.6;
+				margin: 0;
+			}
+			.empty-state {
+				color: rgb(var(--gray));
+				padding: 1rem 0;
+			}
+			@media (max-width: 600px) {
+				h1 { font-size: 2.25rem; }
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="eyebrow">Writing</div>
+			<h1>Writing.</h1>
+			<p class="intro">
+				Notes on iOS, on-device AI, and Apple's platforms. Posts go up when I have something
+				worth saying.
+			</p>
+
+			{posts.length === 0 ? (
+				<p class="empty-state">No posts yet. Soon.</p>
+			) : (
+				<ul class="post-list">
+					{posts.map((post) => (
+						<li>
+							<div class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+							</div>
+							<a href={`/blog/${post.id}/`} class="post-title">{post.data.title}</a>
+							{post.data.description && (
+								<p class="post-description">{post.data.description}</p>
+							)}
+						</li>
+					))}
+				</ul>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>
