@@ -89,8 +89,7 @@ const posts = (await getCollection('blog')).sort(
 			<div class="eyebrow">Writing</div>
 			<h1>Writing.</h1>
 			<p class="intro">
-				Notes on iOS, on-device AI, and Apple's platforms. Posts go up when I have something
-				worth saying.
+				Notes on AI, infrastructure, the space between hardware and software, and whatever else I'm learning. Posts go up when I have something worth saying.
 			</p>
 
 			{posts.length === 0 ? (
@@ -102,7 +101,7 @@ const posts = (await getCollection('blog')).sort(
 							<div class="post-meta">
 								<FormattedDate date={post.data.pubDate} />
 							</div>
-							<a href={`/blog/${post.id}/`} class="post-title">{post.data.title}</a>
+							<a href={`/writing/${post.id}/`} class="post-title">{post.data.title}</a>
 							{post.data.description && (
 								<p class="post-description">{post.data.description}</p>
 							)}

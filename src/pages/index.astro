@@ -254,7 +254,7 @@ const posts = (await getCollection('blog'))
 					<ul class="post-list">
 						{posts.map((post) => (
 							<li>
-								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+								<a href={`/writing/${post.id}/`}>{post.data.title}</a>
 								<span class="date"><FormattedDate date={post.data.pubDate} /></span>
 							</li>
 						))}
